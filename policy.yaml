@@ -1,0 +1,31 @@
+policy_name: "Enterprise Data Platform Access Policy"
+version: 1
+
+rules:
+  - id: no-wildcard-actions
+    description: "No principal may hold a wildcard action (e.g. '*', 's3:*') on any resource"
+    severity: high
+
+  - id: no-owner-at-broad-scope
+    description: "The Owner / Contributor role must not be assigned at subscription or account scope"
+    severity: high
+    disallowed_roles: ["Owner", "Contributor"]
+    disallowed_scopes: ["subscription", "account"]
+
+  - id: mfa-required-for-privileged-roles
+    description: "Any principal with an admin-tier role must have MFA enabled"
+    severity: high
+    privileged_roles: ["Owner", "Contributor", "AdministratorAccess", "IAMFullAccess"]
+
+  - id: encryption-at-rest-required
+    description: "Storage resources (S3 buckets, Blob containers) must have encryption at rest enabled"
+    severity: medium
+
+  - id: no-public-storage
+    description: "Storage resources must not be publicly readable/writable"
+    severity: critical
+
+  - id: key-rotation-required
+    description: "Access keys / secrets must be rotated within the last 90 days"
+    severity: medium
+    max_age_days: 90

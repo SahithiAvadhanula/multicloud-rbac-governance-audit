@@ -1,0 +1,7 @@
+[
+  {"principal": "lambda-anomaly-scorer-role", "actions": ["s3:GetObject", "s3:PutObject"], "scope": "account", "mfa_enabled": false, "resource_type": "n/a"},
+  {"principal": "data-eng-admin", "actions": ["*"], "scope": "account", "mfa_enabled": true, "resource_type": "n/a"},
+  {"principal": "legacy-migration-role", "actions": ["s3:*"], "scope": "account", "mfa_enabled": false, "resource_type": "n/a"},
+  {"principal": "raw-metrics-bucket", "actions": ["n/a"], "scope": "resource", "mfa_enabled": null, "resource_type": "s3_bucket", "public_access": false, "encrypted_at_rest": true, "key_age_days": 15},
+  {"principal": "public-reports-bucket", "actions": ["n/a"], "scope": "resource", "mfa_enabled": null, "resource_type": "s3_bucket", "public_access": true, "encrypted_at_rest": false, "key_age_days": 300}
+]

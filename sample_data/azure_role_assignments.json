@@ -1,0 +1,8 @@
+[
+  {"principal": "svc-databricks-etl", "role": "Contributor", "scope": "subscription", "mfa_enabled": false, "resource_type": "n/a"},
+  {"principal": "svc-databricks-etl", "role": "Storage Blob Data Contributor", "scope": "resource_group", "mfa_enabled": false, "resource_type": "n/a"},
+  {"principal": "alice.chen@corp.com", "role": "Owner", "scope": "resource_group", "mfa_enabled": true, "resource_type": "n/a"},
+  {"principal": "bi-reporting-app", "role": "Reader", "scope": "resource", "mfa_enabled": false, "resource_type": "n/a"},
+  {"principal": "raw-telemetry-container", "role": "n/a", "scope": "resource", "mfa_enabled": null, "resource_type": "blob_container", "public_access": false, "encrypted_at_rest": true, "key_age_days": 42},
+  {"principal": "legacy-exports-container", "role": "n/a", "scope": "resource", "mfa_enabled": null, "resource_type": "blob_container", "public_access": true, "encrypted_at_rest": true, "key_age_days": 210}
+]
